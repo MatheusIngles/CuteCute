@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página Interativa com Imagem e Botões</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+      color: white;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(120deg, #b40000, #ff4b2b, #ff416c, #b40000);
+      background-size: 400% 400%;
+      animation: gradientShift 10s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .content-container {
+    text-align: center;
+    max-width: 700px;
+    transition: opacity 0.3s ease;
+    z-index: 1; /* antes era 2 */
+    position: relative;
+    }
+
+    .question-text {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      line-height: 1.4;
+    }
+
+    .content-image {
+      max-width: 400px;
+      width: 90%;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+      margin-bottom: 30px;
+    }
+
+    .buttons-container {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 28px;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .mobile-btn {
+        position: fixed; /* antes era absolute */
+        z-index: 10;
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        border: 2px solid white;
+        backdrop-filter: blur(10px);
+        transition: top 0.3s ease, left 0.3s ease;
+    }
+
+    .fixed-btn {
+      background: white;
+      color: #b40000;
+    }
+
+    .final-screen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(120deg, #b40000, #ff4b2b, #ff416c, #b40000);
+      background-size: 400% 400%;
+      animation: gradientShift 10s ease infinite;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      z-index: 5; 
+      padding: 20px;
+      color: white;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1s ease;
+    }
+
+    .final-screen.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .final-title {
+      font-size: 2rem;
+      font-weight: bold;
+      margin-bottom: 1.5rem;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    .final-text {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .whatsapp-btn {
+      background: #25D366;
+      color: white;
+      font-size: 18px;
+      padding: 14px 32px;
+      border: none;
+      border-radius: 40px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      transition: transform 0.2s;
+    }
+
+    .whatsapp-btn:hover {
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 768px) {
+      .question-text { font-size: 20px; }
+      .content-image { max-width: 300px; }
+      .buttons-container { flex-direction: column; gap: 12px; }
+
+      .btn {
+            padding: 16px 34px;
+            font-size: 18px;
+        }
+        .content-image {
+            max-width: 280px;
+        }
+        
+        .mobile-btn {
+         max-width: calc(100vw - 40px);
+           max-height: calc(100vh - 40px);
+        }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="content-container" id="contentContainer">
+    <h1 id="questionText" class="question-text"></h1>
+    <img id="contentImage" class="content-image" alt="Imagem da pergunta">
+    <div class="buttons-container">
+      <button id="mobileBtn" class="btn mobile-btn"></button>
+      <button id="fixedBtn" class="btn fixed-btn"></button>
+    </div>
+  </div>
+
+  <div id="finalScreen" class="final-screen">
+    <h1 class="final-title">Certificado de Permissão</h1>
+    <p class="final-text">
+      O gelo agora foi quebrado e a gente pode conversar direito 😠  
+      Pode me contar as paradas sobre você que eu quero ouvir!
+    </p>
+    <p class="final-text">
+      Se curtiu, me manda um oi pelo zap 👉👈<br>
+      Prometo não te encher (muito).
+    </p>
+    <button class="whatsapp-btn" onclick="window.open('https://wa.me/27997151350?text=Oi', '_blank')">
+      Mandar no Zap 💬
+    </button>
+  </div>
+
+  <script>
+    const SCENARIOS = [
+      {
+        question: "Oi, Duda. Deixa eu te conhecer direito? 👉👈",
+        image: "f9f2249548944925926f242abcddd1fb.jpg",
+        buttons: ["Não", "Sim"]
+      },
+      {
+        question: "Promete pra mim que vai me ajudar a te entender?",
+        image: "uHQsgUU6_400x400.jpg",
+        buttons: ["Não!", "Prometo!"]
+      },
+      {
+        question: "Posso perguntar como você tá e como foi seu dia quando lembrar de ti?",
+        image: "download.jpeg",
+        buttons: ["Não!", "Pode sim!"]
+      },
+      {
+        question: "Sério mesmo?",
+        image: "d5y4ocqu4grd1.jpeg",
+        buttons: ["Não!", "Sério!"]
+      },
+      {
+        question: "Vou considerar o gelo quebrado 🧊, quero ver mais de uma linha na mensagem em! 😠",
+        image: "6876b1d5b906eb6f18bd43a7ff57a586.jpg",
+        buttons: ["Não!", "Gelo quebrado! 🔥"]
+      }
+    ];
+
+    const questionText = document.getElementById('questionText');
+    const contentImage = document.getElementById('contentImage');
+    const mobileBtn = document.getElementById('mobileBtn');
+    const fixedBtn = document.getElementById('fixedBtn');
+    const finalScreen = document.getElementById('finalScreen');
+
+    let current = 0;
+
+    function loadScenario(index) {
+      const s = SCENARIOS[index];
+      questionText.textContent = s.question;
+      contentImage.src = s.image;
+      mobileBtn.textContent = s.buttons[0];
+      fixedBtn.textContent = s.buttons[1];
+    }
+
+    function getRandomPosition() {
+      const bw = mobileBtn.offsetWidth;
+      const bh = mobileBtn.offsetHeight;
+      const maxX = window.innerWidth - bw - 20;
+      const maxY = window.innerHeight - bh - 20;
+      return {
+        x: Math.floor(Math.random() * maxX),
+        y: Math.floor(Math.random() * maxY)
+      };
+    }
+
+    function moveMobileButton() {
+      const { x, y } = getRandomPosition();
+      mobileBtn.style.left = `${x}px`;
+      mobileBtn.style.top = `${y}px`;
+    }
+
+    function nextScenario() {
+        current++;
+        if (current >= SCENARIOS.length) {
+            finalScreen.classList.add('active');
+            const container = document.getElementById('contentContainer');
+            container.style.opacity = 0;
+            container.style.pointerEvents = 'none'; // 🔧 impede sobreposição
+            return;
+        }
+        loadScenario(current);
+    }
+
+    mobileBtn.addEventListener('click', moveMobileButton);
+    fixedBtn.addEventListener('click', nextScenario);
+
+    loadScenario(0);
+    setTimeout(() => {
+    const fixedRect = fixedBtn.getBoundingClientRect();
+    const offset = 20;
+
+    if (window.innerWidth > 768) {
+        // 💻 Desktop: botão ao lado
+        if (fixedRect.right + offset + mobileBtn.offsetWidth < window.innerWidth) {
+        mobileBtn.style.left = `${fixedRect.right + offset}px`;
+        mobileBtn.style.top = `${fixedRect.top}px`;
+        } else {
+        mobileBtn.style.left = `${fixedRect.left - mobileBtn.offsetWidth - offset}px`;
+        mobileBtn.style.top = `${fixedRect.top}px`;
+        }
+    } else {
+        // 📱 Mobile: botão abaixo
+        mobileBtn.style.left = `${fixedRect.left}px`;
+        mobileBtn.style.top = `${fixedRect.bottom + offset}px`;
+    }
+    }, 200);
+  </script>
+</body>
+</html>
